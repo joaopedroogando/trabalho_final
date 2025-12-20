@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Itens Recebidos</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .item-lista { 
+            display: flex; align-items: center; gap: 20px;
+            border-bottom: 1px solid #eee; padding: 15px; background: #fff;
+        }
+        .item-lista img { width: 80px; border-radius: 5px; }
+        .btn-excluir { background: #ff4757; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Itens do carrinho:</h1>
+    <div id="listaFinal"></div>
+    <br>
+    <a href="trbalho_final.html">⬅ Voltar para Loja</a>
+
+    <script>
+        function carregarPagina() {
+            const container = document.getElementById('listaFinal');
+            const itensSalvos = JSON.parse(localStorage.getItem('cestoItens') || '[]');
+
+            container.innerHTML = '';
+
+            if (itensSalvos.length === 0) {
+                container.innerHTML = "<h3>O carrinho está vazio.</h3>";
+                return;
+            }
+
+            itensSalvos.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-lista';
+                div.innerHTML = `
+                    <img src="${item.img}">
+                    <div>
+                        <strong>${item.titulo}</strong><br>
+                        <small>${item.desc}</small>
+                    </div>
+                    <div style="margin-left: auto;">
+                        <span style="margin-right: 20px;">${item.preco}</span>
+                        <button class="btn-excluir" onclick="excluir(${index})">Excluir</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function excluir(index) {
+            let itensSalvos = JSON.parse(localStorage.getItem('cestoItens') || '[]');
+            itensSalvos.splice(index, 1); 
+            localStorage.setItem('cestoItens', JSON.stringify(itensSalvos));
+            carregarPagina(); 
+        }
+
+        carregarPagina();
+    </script>
+</body>
+</html>

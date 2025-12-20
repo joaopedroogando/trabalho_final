@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagina de Envio</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; }
+        .card { 
+            border: 2px solid #ddd; 
+            padding: 15px; 
+            border-radius: 10px; 
+            width: 250px; 
+            text-align: center;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+        .card img { max-width: 100%; height: auto; border-radius: 5px; }
+        .btn-enviar { 
+            background: #27ae60; color: white; border: none; 
+            padding: 10px; cursor: pointer; border-radius: 5px; margin-top: 10px;
+        }
+        .nav { width: 100%; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <h1>Minha Loja de Itens</h1>
+        <a href="trabalho_final_p2.html" style="text-decoration: none;">
+            <button style="padding: 10px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Ver carrinho ➔
+            </button>
+        </a>
+    </div>
+
+    <div id="vitrine" style="display: contents;"></div>
+
+    <script>
+        
+        const dadosDosItens = [
+            { id: 1, titulo: "Opala SS 4c 1979", preco: "R$ 60.000", desc: "Descrição: Opala SS 1979 cupe modificado pra ss, motor 4c revisado, direção hidráulica, weber. 40 ,  escapamento 4x2 direto ,meio teto de vinil, som com caixa trio, embreagem nova, câmbio ok, trambulador novo, carro chama muito atenção passa. -Localização Cidade Ariston Estrela Azevedo Caracuiba,SP,06395-40", img: "opala.jpeg" },
+            { id: 2, titulo: "Ford Maverick 2.3 Coupe v8 a gasolina 2P manual 1978", preco: "R$ 140.000", desc: "Descrição: FORD MAVERICK TURBO INJETADO injeção FT450 Turbina .40 motor 2.3 ОНС pintura vitrificada suspensão revisada Câmbio e motor revisados, tanque de combustível novo rodas Magnum 500, chicote elétrico moderno todo novo, luzes todas em LED veículo acompanha motor 2.3 OHC reserva. O veículo está muito bom de andar e funciona tudo- Localização Jardim Bonfiglioli Jundiai,SP,13207-340.", img: "maverick_v8.jpeg" },
+            { id: 3, titulo: "Dodge Dart 1977", preco: "R$ 165.000", desc: "Descrição O carro esta em otimas condições direção hidraulica Motor 4.0 a Gasolina Cambio manual bancos de couro esta com 105000 Km rodados- Localização centro Campo largo,PR,83601-130.", img: "dodge_dart.jpeg" },
+            { id: 4, titulo: "BMW M2 Coupe 3.0 Turbo 24V 370cv 2024", preco: "R$ 567.990", desc: "BMW M2 COUPE 3.0 BI-TURBO 24V 370CV 2024 Motor 3.0 TwinPower Turbo de 6 cilindros em linha Potência de 370 cv e torque impressionante Câmbio automático esportivo de 7 marchas com dupla embreagem (DCT) Tração traseira (RWD) para máxima esportividade. Modos de condução configuráveis(Comfort, Sport, Sport+) suspensão M adaptativa de alto desempenho, escape esportivo M com som exclusivo, Coupé com linhas agressivas e aerodinâmica refinada, faróis Full LED adaptativos com luz diurna em LED, acabamentos em fibra de carbono e detalhes exclusivos M Kit aerodinâmico M (para-choques, saias laterais e difusor esportivo). Central multimídia iDrive com tela de alta resolução, sistema de som Hi-Fi Harman Kardon premium Sistema BMW ConnectedDrive, câmera de ré e sensores de estacionamento dianteiros e traseiros Freios esportivos M de alta performance, controle de estabilidade e tração (DSC e DTC) 6 airbags (frontais, laterais e de cortina) Rodas de liga leve M de 19 polegadas Carros SEMINOVOS e USADOS em Curitiba são na EXCEL PREMIUM. Veículos periciados com laudo, sempre garantindo o melhor negócio. Para obter garantia de 1 ano, consulte as condições. Localização Rebouças Curitiba,PR,800220-100.", img: "bmw.jpeg" },
+            { id: 5, titulo: "Mercedes-Bens GLA 200 Adv.1.6 16V Flex Aut. 2016", preco: "R$ 93.890", desc: "Descrição:  Mercedes Benz GLA-200 é a combinação perfeita de luxo e desempenho. Com motor 1.6 turbo flex, câmbio automático e tração 4MATIC, ele oferece uma experiência de condução única. Além disso, seu design moderno e tecnologia avançada garantem conforto e segurança em cada viagem. Não perca a oportunidade de ter um Mercedes Benz GLA-200, o SUV que vai te surpreender em todos os aspectos. Localização Jardim Independencia São Paulo,SP,03294-100.", img: "mercedes.jpeg" },
+            { id: 6, titulo: "Chevette Junior Placa Preta", preco: "R$ 55.900", desc: "Chevrolet Chevette Júnior Ano 1993 Rodas aro 15 Weld Pneus novos, tenho as rodas originais carro impecável motor 1.0 original sem modificações , certificado de placa preta com 95% de originalidade, manual e nota de compra zero km , reais interessados envio fotos e vídeos. Aceito trocas por S1000 2020 em diante. Localização centro Taguaritinga,SP,15900-027.", img: "chevette.jpeg" },
+            { id: 7, titulo: "Honda CBR 1000 RR Fireblade", preco: "R$ 48.990", desc: "Descrição:  CBR 1000 RR, baixo km, performance de ponta, estabilidade e controle aprimorados pela aerodinâmica inspirada na moto GP e versatilidade com modos de pilotagem personalizáveis.  Localização Jardim Nova Europa Campinas,SP,13040-145.", img: "cbr1000.jpeg" },
+            { id: 8, titulo: "Veraneio 6cc placa preta gasolina 1976 c10", preco: "R$ 79.900", desc: "Descrição: Carro de colecionador, Veraneio muito nova, placa preta com certificado de originalidade. Motor 6cc de opala a gasolina. Toda revisada, rodas novas tala 8 atras e tala 7 nas dianteiras. Pneus cooper cobra Okm interna feita recentemente. Bancos em couro novos. Carpete assoalho novo, cambio 4 marchas, ré para frente Escapamento novo. Radiador em aluminio Direção hidraulica. Doc em dia. Localização Chácara Reunidas São Jorge Sorocaba,SP,18052-490.", img: "veraneio.jpeg" },
+            { id: 9, titulo: "Hunter 350 /Dapper Grey", preco: "R$ 19.990", desc: "Descrição: 350cc/20cv ABS duplo canal Freio ByBre, autonomia 30 a 33km. Localização Botafogo Rio de Jaqneiro,RJ,22281-080.", img: "hunter350.jpeg" },
+            { id: 10, titulo: "Fat Boy FLFB preta 2025", preco: "R$ 129.900", desc: "Descrição: ZERO KM EMPLACADA IPVA 2025 PAGO Banco bipartido, manual do proprietário, licenciado, freio a disco garantia de fábrica, faróis de LED controle automático de velocidade, partida elétrica  e rodas de liga leve. Localização Bacacheri Curitiba,PR,82510-020.", img: "harley.jpeg" },
+            { id: 11, titulo: "Ram Rampage REbel 2.0 TB CD 4X4 Diesel Aut. 2024", preco: "R$ 199.800", desc: "Descrição: Único dono, garantia de fábrica, IPVA Pago, licenciado  e revisado na concessionária. O carro esta em ótimo estado de conservação, documentação em ordem , laudo cautelar aprovado. Loja com mais de trinta anos de mercado trabalhamos com todos os bancos e financeiras e parcelamos no cartão de crédito. Localização Vila Galvão Guarulhos,SP,07071-070.", img: "ram.jpeg" },
+            { id: 12, titulo: "f1000 1995" ,preco: "R$ 85.000" , desc:"Descrição: F1000 super cab ano 1995. Motor 3.6 falcom, gasolina. Carro 1995, modifiquei a frente para 1998 por opçao minha, nao foi por algum tipo de dano, tenho como comprovar. Carro com 161 mil km originais. O carro foi reformado agora (nao foi restaurada) 5 pneus novos, inclusive estepe. Obs: em caso de troca, meu carro só sai por 95 mil reais. Troca em carro de no maximo 50 mil e motos no maximo 30 mil. Localização Loteamento Recife Petrolina,PÉ,56320-700" , img:"f1000.jpeg" },
+        ];
+ 
+        const vitrine = document.getElementById('vitrine');
+
+        
+        dadosDosItens.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <img src="${item.img}" alt="${item.titulo}">
+                <h3>${item.titulo}</h3>
+                <p>${item.desc}</p>
+                <strong style="display:block; margin-bottom:10px;">${item.preco}</strong>
+                <button class="btn-enviar" onclick="enviarParaLocalStorage(${item.id})">adicionar ao carrinho</button>
+            `;
+            vitrine.appendChild(div);
+        });
+
+        function enviarParaLocalStorage(id) {
+            
+            const itemSelecionado = dadosDosItens.find(i => i.id === id);
+            
+            
+            let listaCesto = JSON.parse(localStorage.getItem('cestoItens') || '[]');
+            
+            
+            listaCesto.push(itemSelecionado);
+            
+            
+            localStorage.setItem('cestoItens', JSON.stringify(listaCesto));
+            alert(itemSelecionado.titulo + " enviado!");
+        }
+    </script>
+</body>
+</html>
